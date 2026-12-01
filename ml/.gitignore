@@ -1,0 +1,29 @@
+# Local virtual environment
+.venv/
+
+# Datasets and generated outputs
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+artifacts/*
+!artifacts/.gitkeep
+
+outputs/*
+!outputs/.gitkeep
+
+# Python caches and test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS / editor artifacts
+.DS_Store
+*.log
+
+# Include the production SMS classifier
+!artifacts/logistic_regression_balanced_tfidf.joblib
