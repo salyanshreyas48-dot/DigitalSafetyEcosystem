@@ -32,6 +32,10 @@ class Settings:
     max_request_bytes: int = int(os.getenv("MAX_REQUEST_BYTES", "16384"))
     gemini_api_key: str | None = os.getenv("GEMINI_API_KEY")
     gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    openrouter_api_key: str | None = os.getenv("OPENROUTER_API_KEY")
+    openrouter_model: str = os.getenv("OPENROUTER_MODEL", "openrouter/free")
+    supabase_url: str | None = os.getenv("SUPABASE_URL")
+    supabase_anon_key: str | None = os.getenv("SUPABASE_ANON_KEY")
     cors_origins: tuple[str, ...] = tuple(
         _parse_cors_origins(
             os.getenv(

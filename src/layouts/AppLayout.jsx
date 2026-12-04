@@ -1,8 +1,9 @@
 import { Outlet } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import FloatingAssistant from "../components/FloatingAssistant";
-
+import { useLocation } from "react-router-dom";
 export default function AppLayout() {
+  const location = useLocation();
   return (
     <div className="flex min-h-screen flex-col bg-bg text-text-primary">
       <a
@@ -28,7 +29,7 @@ export default function AppLayout() {
         </div>
       </footer>
 
-      <FloatingAssistant />
+      {location.pathname !== "/ai-assistant" && <FloatingAssistant />}
     </div>
   );
 }

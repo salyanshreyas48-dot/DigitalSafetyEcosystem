@@ -1,3 +1,4 @@
+import { images } from "../assets/images";
 import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -181,7 +182,12 @@ export default function AssessmentsPage() {
         </p>
       </header>
 
-      <section className="rounded-xl bg-[#123F46] p-6 text-white sm:p-8">
+      <section
+        className="rounded-2xl bg-cover bg-center p-6 text-white sm:p-8"
+        style={{
+          backgroundImage: `linear-gradient(90deg, rgba(18,63,70,0.96), rgba(18,63,70,0.72)), url(${images.studentLearning})`,
+        }}
+      >
         <div className="flex flex-wrap items-start justify-between gap-5">
           <div>
             <p className="text-sm font-medium text-white/65">

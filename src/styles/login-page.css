@@ -1,0 +1,1022 @@
+/* AEGIS — centered cinematic login experience */
+
+.aegis-login-page {
+  --pointer-x: 0;
+  --pointer-y: 0;
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: #f5f7ff;
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgba(32, 54, 117, 0.48),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 15% 78%,
+      rgba(15, 75, 151, 0.25),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 88% 20%,
+      rgba(77, 45, 151, 0.24),
+      transparent 38%
+    ),
+    linear-gradient(135deg, #070e24 0%, #0b1531 48%, #080d20 100%);
+  font-family: var(--font-sans, Manrope, sans-serif);
+}
+
+.aegis-world {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: auto;
+  perspective: 1000px;
+}
+
+.aegis-world-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+  animation: aegis-glow-drift 13s ease-in-out infinite alternate;
+}
+
+.aegis-world-glow-one {
+  width: 42vw;
+  height: 42vw;
+  top: 5%;
+  left: 30%;
+  background: rgba(47, 91, 220, 0.15);
+}
+
+.aegis-world-glow-two {
+  width: 35vw;
+  height: 35vw;
+  right: -10%;
+  bottom: 4%;
+  background: rgba(133, 64, 223, 0.13);
+  animation-delay: -5s;
+}
+
+.aegis-ribbons {
+  position: absolute;
+  inset: -8% -5%;
+  width: 110%;
+  height: 116%;
+  overflow: visible;
+  transform: translate3d(
+      calc(var(--pointer-x) * -8px),
+      calc(var(--pointer-y) * -7px),
+      0
+    )
+    scale(1.02);
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.ribbon-layer {
+  transform-origin: center;
+  animation: aegis-ribbon-drift 17s ease-in-out infinite alternate;
+}
+
+.ribbon-layer-front {
+  animation-duration: 21s;
+  animation-direction: alternate-reverse;
+}
+
+.ribbon-fine-lines path {
+  stroke: rgba(120, 175, 255, 0.22);
+  stroke-width: 1;
+  stroke-dasharray: 5 13;
+  animation: aegis-line-flow 32s linear infinite;
+}
+
+.aegis-orb {
+  position: absolute;
+  width: clamp(210px, 28vw, 430px);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 35%;
+  border-radius: 50%;
+  transform: translate3d(
+    calc(-50% + var(--pointer-x) * 13px),
+    calc(-50% + var(--pointer-y) * 10px),
+    0
+  );
+  background:
+    radial-gradient(
+      circle at 31% 24%,
+      rgba(220, 240, 255, 0.75),
+      transparent 5%
+    ),
+    radial-gradient(
+      circle at 34% 28%,
+      rgba(111, 169, 255, 0.42),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 65% 75%,
+      rgba(88, 67, 206, 0.24),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(25, 48, 112, 0.58),
+      rgba(7, 13, 34, 0.12) 68%,
+      transparent 72%
+    );
+  border: 1px solid rgba(156, 195, 255, 0.48);
+  box-shadow:
+    inset -24px -28px 65px rgba(30, 56, 151, 0.34),
+    inset 12px 12px 45px rgba(165, 208, 255, 0.16),
+    0 0 42px rgba(54, 130, 255, 0.22),
+    0 0 110px rgba(79, 91, 255, 0.15);
+  animation: aegis-orb-float 9s ease-in-out infinite;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.aegis-orb-inner {
+  position: absolute;
+  inset: 9%;
+  border-radius: inherit;
+  border: 1px solid rgba(165, 205, 255, 0.12);
+  background: repeating-linear-gradient(
+    165deg,
+    transparent 0 25px,
+    rgba(133, 184, 255, 0.035) 26px,
+    transparent 27px 48px
+  );
+  box-shadow: inset 0 0 35px rgba(91, 148, 255, 0.12);
+}
+
+.aegis-orb-highlight {
+  position: absolute;
+  width: 42%;
+  height: 20%;
+  top: 11%;
+  left: 16%;
+  border-radius: 50%;
+  background: rgba(171, 213, 255, 0.2);
+  filter: blur(22px);
+  transform: rotate(-35deg);
+}
+
+.aegis-orb-ring {
+  position: absolute;
+  inset: -13%;
+  border: 1px solid rgba(104, 164, 255, 0.3);
+  border-radius: 50%;
+  transform: rotateX(72deg) rotateZ(-25deg);
+}
+
+.aegis-orb-ring-two {
+  inset: -23%;
+  border-color: rgba(159, 117, 255, 0.22);
+  transform: rotateX(72deg) rotateZ(48deg);
+}
+
+.aegis-floor {
+  position: absolute;
+  left: -15%;
+  right: -15%;
+  bottom: -24%;
+  height: 43%;
+  opacity: 0.6;
+  transform: perspective(500px) rotateX(66deg);
+  transform-origin: top center;
+  background:
+    linear-gradient(rgba(93, 144, 255, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(93, 144, 255, 0.14) 1px, transparent 1px);
+  background-size: 68px 48px;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+}
+
+.aegis-floor-reflection {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(92, 134, 255, 0.28),
+    transparent 58%
+  );
+}
+
+.aegis-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.aegis-particles span {
+  position: absolute;
+  left: calc((var(--i) * 37 + 7) % 100 * 1%);
+  top: calc((var(--i) * 61 + 13) % 100 * 1%);
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #b8d9ff;
+  opacity: 0.28;
+  box-shadow: 0 0 8px rgba(125, 184, 255, 0.8);
+  animation: aegis-particle-twinkle calc(3s + (var(--i) % 5) * 1s) ease-in-out
+    infinite alternate;
+  animation-delay: calc(var(--i) * -0.31s);
+}
+
+.aegis-login-header {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  padding: 30px clamp(24px, 4.2vw, 68px);
+}
+
+.aegis-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  color: #f4f7ff;
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  transition: opacity 0.25s ease;
+}
+
+.aegis-wordmark:hover {
+  opacity: 0.82;
+}
+
+.aegis-mark {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  flex: 0 0 auto;
+}
+
+.aegis-mark svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 10px rgba(82, 168, 255, 0.3));
+}
+
+.aegis-mark-small {
+  width: 38px;
+  height: 38px;
+  padding: 5px;
+  border-radius: 12px;
+  background: linear-gradient(
+    145deg,
+    rgba(81, 144, 255, 0.2),
+    rgba(104, 73, 206, 0.2)
+  );
+  border: 1px solid rgba(148, 185, 255, 0.25);
+  box-shadow: 0 0 25px rgba(63, 130, 255, 0.18);
+}
+
+.aegis-login-stage {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 5px 22px 30px;
+}
+
+.aegis-login-card {
+  position: relative;
+  width: min(100%, 470px);
+  padding: 30px 38px 29px;
+  overflow: hidden;
+  border-radius: 25px;
+  border: 1px solid rgba(150, 184, 255, 0.31);
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(61, 105, 204, 0.18),
+      transparent 55%
+    ),
+    linear-gradient(145deg, rgba(17, 31, 65, 0.88), rgba(8, 15, 38, 0.91));
+  box-shadow:
+    0 30px 100px rgba(0, 0, 0, 0.38),
+    0 0 50px rgba(53, 112, 255, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(28px) saturate(145%);
+  -webkit-backdrop-filter: blur(28px) saturate(145%);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.aegis-login-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(151, 190, 255, 0.48);
+  box-shadow:
+    0 34px 110px rgba(0, 0, 0, 0.42),
+    0 0 65px rgba(64, 126, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.aegis-card-top-glow {
+  position: absolute;
+  top: -2px;
+  left: 18%;
+  right: 18%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #55c9ff,
+    #a68aff,
+    transparent
+  );
+  box-shadow: 0 0 18px 3px rgba(86, 157, 255, 0.4);
+}
+
+.aegis-card-brand {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.aegis-login-heading {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.aegis-eyebrow {
+  margin-bottom: 8px;
+  color: #83baff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+}
+
+.aegis-login-heading h1 {
+  color: #f8f9ff;
+  font-size: clamp(27px, 3vw, 33px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+
+.aegis-login-heading > p:last-child {
+  margin-top: 8px;
+  color: #b6c3df;
+  font-size: 13px;
+}
+
+.aegis-google-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 49px;
+  border: 1px solid rgba(151, 179, 235, 0.24);
+  border-radius: 13px;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0.09),
+    rgba(89, 128, 201, 0.13)
+  );
+  color: #f4f6ff;
+  font-size: 13px;
+  font-weight: 650;
+  transition: all 0.25s ease;
+}
+
+.aegis-google-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: rgba(119, 185, 255, 0.58);
+  background: linear-gradient(
+    110deg,
+    rgba(75, 150, 255, 0.2),
+    rgba(119, 91, 222, 0.2)
+  );
+  box-shadow: 0 8px 25px rgba(40, 105, 225, 0.17);
+}
+
+.aegis-google-button:disabled,
+.aegis-submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.aegis-divider {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 23px 0 20px;
+}
+
+.aegis-divider span {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, rgba(146, 168, 214, 0.25));
+}
+
+.aegis-divider span:last-child {
+  background: linear-gradient(90deg, rgba(146, 168, 214, 0.25), transparent);
+}
+
+.aegis-divider p {
+  color: #8293b7;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.19em;
+  white-space: nowrap;
+}
+
+.aegis-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.aegis-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #e0e7f7;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.aegis-password-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.aegis-password-label a {
+  color: #70caff;
+  font-size: 11px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.aegis-password-label a:hover {
+  color: #c1a7ff;
+}
+
+.aegis-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 49px;
+  padding: 0 14px;
+  border: 1px solid rgba(133, 159, 211, 0.24);
+  border-radius: 12px;
+  background: rgba(3, 10, 29, 0.38);
+  color: #8daedc;
+  transition: all 0.25s ease;
+}
+
+.aegis-input-wrap:focus-within {
+  border-color: rgba(87, 178, 255, 0.8);
+  background: rgba(11, 26, 57, 0.76);
+  box-shadow:
+    0 0 0 3px rgba(59, 145, 255, 0.12),
+    0 0 24px rgba(62, 135, 255, 0.1);
+}
+
+.aegis-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #f6f8ff;
+  font: inherit;
+  font-size: 13px;
+}
+
+.aegis-input-wrap input::placeholder {
+  color: #8190ad;
+}
+
+.aegis-show-password {
+  flex: 0 0 auto;
+  color: #8eb8ed;
+  font-size: 10px;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+.aegis-show-password:hover {
+  color: #c5a8ff;
+}
+
+.aegis-submit-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 51px;
+  margin-top: 3px;
+  border: 1px solid rgba(190, 213, 255, 0.26);
+  border-radius: 999px;
+  background: linear-gradient(105deg, #28b9ed 0%, #477cf4 48%, #9251e8 100%);
+  color: white;
+  font-size: 13px;
+  font-weight: 750;
+  box-shadow:
+    0 8px 28px rgba(49, 126, 244, 0.27),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+.aegis-submit-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+  box-shadow:
+    0 12px 35px rgba(66, 127, 255, 0.38),
+    0 0 25px rgba(143, 91, 255, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.aegis-submit-arrow {
+  font-size: 19px;
+  font-weight: 400;
+  transition: transform 0.2s ease;
+}
+
+.aegis-submit-button:hover .aegis-submit-arrow {
+  transform: translateX(4px);
+}
+
+.aegis-register-prompt {
+  margin-top: 23px;
+  text-align: center;
+  color: #aab8d4;
+  font-size: 12px;
+}
+
+.aegis-register-prompt a {
+  margin-left: 4px;
+  color: #f2b65f;
+  font-weight: 750;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.aegis-register-prompt a:hover {
+  color: #ffd18a;
+  text-decoration: underline;
+}
+
+.aegis-error-message,
+.aegis-status-message {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.aegis-error-message {
+  border: 1px solid rgba(255, 117, 132, 0.3);
+  background: rgba(130, 35, 55, 0.2);
+  color: #ffb4be;
+}
+
+.aegis-status-message {
+  border: 1px solid rgba(100, 190, 255, 0.3);
+  background: rgba(36, 102, 160, 0.18);
+  color: #b8e4ff;
+}
+
+.aegis-login-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-top: 25px;
+  color: rgba(216, 227, 250, 0.7);
+}
+
+.aegis-login-footer span {
+  width: 55px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(168, 190, 230, 0.45));
+}
+
+.aegis-login-footer span:last-child {
+  background: linear-gradient(90deg, rgba(168, 190, 230, 0.45), transparent);
+}
+
+.aegis-login-footer svg {
+  width: 20px;
+  height: 20px;
+  color: #c4d7fa;
+}
+
+.aegis-login-footer p {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.aegis-copyright {
+  position: absolute;
+  right: 26px;
+  bottom: 17px;
+  z-index: 3;
+  color: rgba(196, 210, 240, 0.35);
+  font-size: 10px;
+}
+
+@keyframes aegis-ribbon-drift {
+  0% {
+    transform: translate3d(-1.2%, -1%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(1%, 1.4%, 0) scale(1.018);
+  }
+  100% {
+    transform: translate3d(-0.5%, 2%, 0) scale(1.01);
+  }
+}
+
+@keyframes aegis-line-flow {
+  to {
+    stroke-dashoffset: -360;
+  }
+}
+
+@keyframes aegis-orb-float {
+  0%,
+  100% {
+    margin-top: -7px;
+  }
+  50% {
+    margin-top: 9px;
+  }
+}
+
+@keyframes aegis-glow-drift {
+  from {
+    transform: translate3d(-3%, -2%, 0) scale(0.94);
+    opacity: 0.65;
+  }
+  to {
+    transform: translate3d(4%, 3%, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes aegis-particle-twinkle {
+  from {
+    opacity: 0.12;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 0.65;
+    transform: scale(1.5);
+  }
+}
+
+@media (max-width: 640px) {
+  .aegis-login-page {
+    min-height: 100svh;
+  }
+
+  .aegis-login-header {
+    padding: 20px 22px 8px;
+  }
+
+  .aegis-wordmark {
+    gap: 9px;
+    font-size: 18px;
+  }
+
+  .aegis-mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .aegis-login-stage {
+    padding: 18px 16px 35px;
+  }
+
+  .aegis-login-card {
+    width: 100%;
+    padding: 27px 22px 25px;
+    border-radius: 21px;
+  }
+
+  .aegis-orb {
+    width: 75vw;
+    top: 35%;
+    opacity: 0.7;
+  }
+
+  .aegis-ribbons {
+    width: 160%;
+    left: -30%;
+    opacity: 0.8;
+  }
+
+  .aegis-login-footer {
+    margin-top: 20px;
+    gap: 9px;
+  }
+
+  .aegis-login-footer span {
+    width: 25px;
+  }
+
+  .aegis-login-footer p {
+    font-size: 10px;
+  }
+
+  .aegis-copyright {
+    display: none;
+  }
+}
+
+@media (max-height: 760px) and (min-width: 641px) {
+  .aegis-login-header {
+    padding-top: 17px;
+    padding-bottom: 5px;
+  }
+
+  .aegis-login-stage {
+    padding-top: 0;
+    padding-bottom: 14px;
+  }
+
+  .aegis-login-card {
+    padding-top: 21px;
+    padding-bottom: 20px;
+  }
+
+  .aegis-card-brand {
+    margin-bottom: 9px;
+  }
+
+  .aegis-login-heading {
+    margin-bottom: 17px;
+  }
+
+  .aegis-login-form {
+    gap: 12px;
+  }
+
+  .aegis-divider {
+    margin: 17px 0 15px;
+  }
+
+  .aegis-register-prompt {
+    margin-top: 16px;
+  }
+
+  .aegis-login-footer {
+    margin-top: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aegis-world *,
+  .aegis-login-page * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* AEGIS — photographic login background */
+.aegis-login-page {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 12, 29, .48) 0%,
+      rgba(5, 12, 29, .32) 45%,
+      rgba(5, 12, 29, .58) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(5, 12, 29, .24),
+      rgba(5, 12, 29, .10) 50%,
+      rgba(5, 12, 29, .24)
+    ),
+    url("../assets/images/aegis-login-background.jpg") center center / cover no-repeat;
+}
+
+@media (max-width: 640px) {
+  .aegis-login-page {
+    background-position: 52% center;
+    background-attachment: scroll;
+  }
+}
+
+
+/* ==========================================
+   AEGIS — PREMIUM LIGHT LOGIN THEME
+   ========================================== */
+
+.aegis-login-page {
+  color: #172b46;
+  background:
+    linear-gradient(180deg, rgba(237,245,255,.18), rgba(225,237,251,.32)),
+    url("../assets/images/aegis-login-background.jpg") center / cover no-repeat;
+}
+
+.aegis-login-header {
+  z-index: 5;
+}
+
+.aegis-wordmark {
+  color: #17304e;
+  text-shadow: 0 1px 12px rgba(255,255,255,.65);
+}
+
+.aegis-mark svg {
+  filter: drop-shadow(0 2px 8px rgba(34,116,190,.18));
+}
+
+.aegis-login-card {
+  background: rgba(255,255,255,.91);
+  border: 1px solid rgba(255,255,255,.82);
+  border-radius: 25px;
+  box-shadow:
+    0 28px 85px rgba(22,48,79,.19),
+    0 5px 20px rgba(22,48,79,.07),
+    inset 0 1px 0 rgba(255,255,255,.95);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+}
+
+.aegis-login-card:hover {
+  border-color: rgba(255,255,255,.98);
+  box-shadow:
+    0 32px 95px rgba(22,48,79,.22),
+    0 8px 24px rgba(22,48,79,.08);
+}
+
+.aegis-card-top-glow {
+  background: linear-gradient(90deg, transparent, #58a9ed, #83b9e9, transparent);
+  box-shadow: 0 0 15px rgba(65,145,210,.16);
+}
+
+.aegis-mark-small {
+  background: #edf5ff;
+  border: 1px solid #dceafa;
+  box-shadow: 0 4px 12px rgba(38,104,170,.09);
+}
+
+.aegis-login-heading h1 {
+  color: #172b46;
+}
+
+.aegis-eyebrow {
+  color: #397eb7;
+}
+
+.aegis-login-heading > p:last-child {
+  color: #687b91;
+}
+
+.aegis-google-button {
+  background: #fff;
+  border: 1px solid #dce5ef;
+  color: #253c56;
+  box-shadow: 0 2px 7px rgba(30,55,80,.035);
+}
+
+.aegis-google-button:hover:not(:disabled) {
+  background: #f6faff;
+  border-color: #9bbde0;
+  box-shadow: 0 6px 18px rgba(45,104,160,.09);
+}
+
+.aegis-divider span {
+  background: linear-gradient(90deg, transparent, #dce5ee);
+}
+
+.aegis-divider span:last-child {
+  background: linear-gradient(90deg, #dce5ee, transparent);
+}
+
+.aegis-divider p {
+  color: #8292a5;
+}
+
+.aegis-field label {
+  color: #344b64;
+}
+
+.aegis-password-label a {
+  color: #2879bb;
+}
+
+.aegis-password-label a:hover {
+  color: #155b96;
+}
+
+.aegis-input-wrap {
+  background: #f8fafd;
+  border: 1px solid #dce5ef;
+  color: #6586a8;
+}
+
+.aegis-input-wrap:focus-within {
+  background: #fff;
+  border-color: #65a4dc;
+  box-shadow: 0 0 0 3px rgba(65,137,202,.12);
+}
+
+.aegis-input-wrap input {
+  color: #1b3048;
+}
+
+.aegis-input-wrap input::placeholder {
+  color: #9aa8b7;
+}
+
+.aegis-show-password {
+  color: #397eb7;
+}
+
+.aegis-show-password:hover {
+  color: #155b96;
+}
+
+.aegis-submit-button {
+  background: linear-gradient(105deg, #287fbd, #2869a8);
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 13px;
+  color: #fff;
+  box-shadow: 0 7px 18px rgba(37,105,164,.21);
+}
+
+.aegis-submit-button:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 10px 24px rgba(37,105,164,.25);
+}
+
+.aegis-register-prompt {
+  color: #738297;
+}
+
+.aegis-register-prompt a {
+  color: #2679b8;
+}
+
+.aegis-register-prompt a:hover {
+  color: #155b96;
+}
+
+.aegis-error-message {
+  background: #fff1f2;
+  border-color: #fecdd3;
+  color: #be3448;
+}
+
+.aegis-status-message {
+  background: #eff7ff;
+  border-color: #c7e2fa;
+  color: #285f91;
+}
+
+.aegis-login-footer {
+  color: rgba(31,55,81,.8);
+}
+
+.aegis-login-footer span {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.85));
+}
+
+.aegis-login-footer span:last-child {
+  background: linear-gradient(90deg, rgba(255,255,255,.85), transparent);
+}
+
+.aegis-login-footer svg {
+  color: #347eaf;
+}
+
+.aegis-copyright {
+  color: rgba(31,55,81,.68);
+}
+
+@media (max-width: 640px) {
+  .aegis-login-page {
+    background-position: center;
+  }
+
+  .aegis-login-card {
+    background: rgba(255,255,255,.95);
+  }
+}

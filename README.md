@@ -22,16 +22,17 @@
 
 ## Technology Stack
 
-| Layer | Technology |
-| :--- | :--- |
-| **Frontend** | React.js, Tailwind CSS |
-| **Backend** | Python, FastAPI |
-| **Database** | Supabase PostgreSQL |
-| **Authentication** | Supabase Auth |
-| **Machine Learning** | Python, Scikit-learn |
-| **AI Assistant** | Existing LLM API (grounded in a reliable cyber-safety knowledge source) |
+| Layer                | Technology                                                              |
+| :------------------- | :---------------------------------------------------------------------- |
+| **Frontend**         | React.js, Tailwind CSS                                                  |
+| **Backend**          | Python, FastAPI                                                         |
+| **Database**         | Supabase PostgreSQL                                                     |
+| **Authentication**   | Supabase Auth                                                           |
+| **Machine Learning** | Python, Scikit-learn                                                    |
+| **AI Assistant**     | Existing LLM API (grounded in a reliable cyber-safety knowledge source) |
 
 ### Technical Boundaries
+
 - The initial Scikit-learn ML model classifies messages as **Spam** or **Legitimate** and must not be represented as a definitive fraud detector.
 - The AI learning assistant must use a reliable cyber-safety knowledge source.
 

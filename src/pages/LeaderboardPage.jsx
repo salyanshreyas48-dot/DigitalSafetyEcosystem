@@ -1,3 +1,5 @@
+import { images } from "../assets/images";
+import PhotoSectionBanner from "../components/PhotoSectionBanner";
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import {
@@ -130,6 +132,13 @@ export default function LeaderboardPage() {
           Recognising consistent learning and digital safety knowledge.
         </p>
       </header>
+
+      <PhotoSectionBanner
+        image={images.seniorCouple}
+        eyebrow="LEARN AND GROW TOGETHER"
+        title="Every step forward is worth celebrating."
+        description="Recognise learning consistency while staying in control of your leaderboard privacy."
+      />
 
       {/* Privacy settings */}
       <section className="rounded-xl border border-[#dce4df] bg-white p-6 sm:p-8">

@@ -1,3 +1,4 @@
+import { images } from "../assets/images";
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { getUserProfile } from "../services/authService";
@@ -201,6 +202,14 @@ const tracks = [
   },
 ];
 
+
+const TRACK_IMAGES = [
+  images.cybersecurityLock,
+  images.seniorCouple,
+  images.digitalPayments,
+  images.studentLearning,
+];
+
 export default function LearningCentrePage() {
   const { user } = useAuth();
 
@@ -324,16 +333,31 @@ export default function LearningCentrePage() {
         </p>
       </header>
 
-      <section className="rounded-xl bg-[#123F46] p-6 text-white sm:p-8">
-        <p className="text-sm text-white/65">Your learning experience</p>
-        <h2 className="mt-2 text-2xl font-semibold">Learn at your own pace.</h2>
-        <p className="mt-3 max-w-xl text-sm leading-6 text-white/75">
-          Explore all learning tracks and develop the knowledge needed to
-          recognize online threats and make safer digital decisions.
-        </p>
-        <span className="mt-5 inline-flex rounded-full bg-white/15 px-4 py-2 text-sm">
-          {category} learning category
-        </span>
+      <section className="relative isolate min-h-[280px] overflow-hidden rounded-[24px] bg-[#123F46] sm:min-h-[320px]">
+        <img
+          src={images.cybersecurityLock}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#123F46]/95 via-[#123F46]/80 to-[#123F46]/35" />
+        <div className="relative z-10 flex min-h-[280px] items-center px-6 py-8 text-white sm:min-h-[320px] sm:px-9">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold tracking-[0.18em] text-[#E6AD58]">
+              YOUR LEARNING JOURNEY
+            </p>
+            <h2 className="mt-3 text-2xl font-semibold leading-tight sm:text-3xl">
+              Learn at your own pace.
+            </h2>
+            <p className="mt-3 max-w-xl text-sm leading-7 text-white/80">
+              Explore practical topics, understand real-world examples and
+              build safer digital habits one lesson at a time.
+            </p>
+            <span className="mt-5 inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm backdrop-blur-sm">
+              {category} learning category
+            </span>
+          </div>
+        </div>
       </section>
 
       {error && (
@@ -405,15 +429,28 @@ export default function LearningCentrePage() {
                   setActiveTopic(null);
                 }}
                 aria-pressed={activeTrack === index}
-                className={`rounded-xl border p-5 text-left transition ${
+                className={`group overflow-hidden rounded-xl border text-left transition ${
                   activeTrack === index
-                    ? "border-[#237D78] bg-[#EAF2EE]"
-                    : "border-[#dce4df] bg-white hover:border-[#237D78]"
+                    ? "border-[#237D78] bg-[#EAF2EE] shadow-md shadow-[#123F46]/[0.06]"
+                    : "border-[#dce4df] bg-white hover:border-[#237D78] hover:shadow-md"
                 }`}
               >
-                <span className="text-sm font-semibold text-[#237D78]">
-                  {track.number}
-                </span>
+                <div className="relative h-28 overflow-hidden bg-[#EAF1EC]">
+                  <img
+                    src={TRACK_IMAGES[index]}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#123F46]/65 to-transparent" />
+                  <span className="absolute bottom-3 left-4 text-sm font-bold text-white">
+                    TRACK {track.number}
+                  </span>
+                </div>
+                <div className="p-4">
+                  <span className="text-xs font-semibold text-[#237D78]">
+                    {track.number}
+                  </span>
 
                 <h3 className="mt-4 font-semibold leading-6 text-[#26383A]">
                   {track.title}
@@ -428,6 +465,7 @@ export default function LearningCentrePage() {
                     className="h-full rounded-full bg-[#237D78]"
                     style={{ width: `${progress}%` }}
                   />
+                </div>
                 </div>
               </button>
             );

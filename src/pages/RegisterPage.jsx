@@ -1,14 +1,28 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { registerUser } from "../services/authService";
+import AuthLayout from "../components/AuthLayout";
+
+function UserIcon() {
+  return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.7"/><path d="M4 21c0-4.2 3.2-7 8-7s8 2.8 8 7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg>;
+}
+
+function MailIcon() {
+  return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" strokeWidth="1.7"/><path d="m4 7 8 6 8-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg>;
+}
+
+function LockIcon() {
+  return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5" stroke="currentColor" strokeWidth="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg>;
+}
 
 export default function RegisterPage() {
   const navigate = useNavigate();
-
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [age, setAge] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
@@ -17,6 +31,17 @@ export default function RegisterPage() {
     event.preventDefault();
     setError("");
     setMessage("");
+
+    if (password.length < 8) {
+      setError("Your password must contain at least 8 characters.");
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      setError("The passwords do not match.");
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -25,179 +50,133 @@ export default function RegisterPage() {
       if (data.session) {
         navigate("/dashboard", { replace: true });
       } else {
-        setMessage(
-          "Account created. Please check your email for a confirmation link before signing in.",
-        );
+        setMessage("Account created. Please check your email for a confirmation link before signing in.");
       }
     } catch (err) {
-      setError(
-        err.message || "Unable to create your account. Please try again.",
-      );
+      setError(err.message || "Unable to create your account. Please try again.");
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <main className="min-h-screen grid lg:grid-cols-2 bg-[#F5F5EF]">
-      <section className="hidden lg:flex flex-col justify-between p-12 bg-[#123F46] text-white">
-        <div>
-          <p className="text-2xl font-bold tracking-tight">DigitalSafety</p>
-          <p className="mt-2 text-sm text-white/70">
-            Learn. Recognize. Stay safe.
-          </p>
+    <AuthLayout
+      variant="register"
+      eyebrow="YOUR SAFER DIGITAL FUTURE STARTS HERE"
+      headline="Join Aegis"
+      description="Take control of your digital future."
+      highlights={["Learn cybersecurity", "Take challenges", "Track your progress"]}
+    >
+      <div className="aegis-form-heading">
+        <span className="aegis-form-kicker">CREATE YOUR ACCOUNT</span>
+        <h2>Create Account</h2>
+        <p>Start your secure learning journey.</p>
+      </div>
+
+      <form onSubmit={handleSubmit} className="aegis-form">
+        <div className="aegis-form-field">
+          <label htmlFor="register-name">Full name</label>
+          <div className="aegis-form-input">
+            <UserIcon />
+            <input
+              id="register-name"
+              type="text"
+              required
+              maxLength={50}
+              autoComplete="name"
+              value={username}
+              onChange={(event) => setUsername(event.target.value)}
+              placeholder="Your full name"
+            />
+          </div>
         </div>
 
-        <div className="max-w-lg">
-          <p className="text-sm uppercase tracking-[0.2em] text-[#E6AD58]">
-            Start learning today
-          </p>
-          <h1 className="mt-5 text-5xl font-semibold leading-tight">
-            Make safer digital decisions every day.
-          </h1>
-          <p className="mt-6 text-lg leading-relaxed text-white/75">
-            Your learning experience adapts to your age group, helping you
-            understand digital safety at a suitable level.
-          </p>
+        <div className="aegis-form-field">
+          <label htmlFor="register-email">Email address</label>
+          <div className="aegis-form-input">
+            <MailIcon />
+            <input
+              id="register-email"
+              type="email"
+              required
+              autoComplete="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="name@example.com"
+            />
+          </div>
         </div>
 
-        <p className="text-sm text-white/60">Digital awareness for everyone.</p>
-      </section>
+        <div className="aegis-form-field">
+          <label htmlFor="register-age">Age</label>
+          <div className="aegis-form-input">
+            <UserIcon />
+            <input
+              id="register-age"
+              type="number"
+              min="13"
+              max="120"
+              required
+              value={age}
+              onChange={(event) => setAge(event.target.value)}
+              placeholder="Your age"
+            />
+          </div>
+        </div>
 
-      <section className="flex items-center justify-center px-6 py-12">
-        <div className="w-full max-w-md">
-          <Link to="/login" className="text-sm text-[#237D78] hover:underline">
-            ← Back to login
-          </Link>
-
-          <h2 className="mt-8 text-3xl font-semibold text-[#26383A]">
-            Create your account
-          </h2>
-          <p className="mt-2 text-[#64748b]">
-            Join the digital safety learning community.
-          </p>
-
-          <form onSubmit={handleSubmit} className="mt-8 space-y-4">
-            <div>
-              <label
-                htmlFor="username"
-                className="mb-2 block text-sm font-medium text-[#26383A]"
-              >
-                Username
-              </label>
-              <input
-                id="username"
-                type="text"
-                required
-                maxLength={50}
-                autoComplete="username"
-                value={username}
-                onChange={(event) => setUsername(event.target.value)}
-                placeholder="Enter your username"
-                className="w-full rounded-lg border border-[#d5dedb] bg-white px-4 py-3 outline-none focus:border-[#237D78] focus:ring-2 focus:ring-[#237D78]/15"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="email"
-                className="mb-2 block text-sm font-medium text-[#26383A]"
-              >
-                Email address
-              </label>
-              <input
-                id="email"
-                type="email"
-                required
-                autoComplete="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                placeholder="you@example.com"
-                className="w-full rounded-lg border border-[#d5dedb] bg-white px-4 py-3 outline-none focus:border-[#237D78] focus:ring-2 focus:ring-[#237D78]/15"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="age"
-                className="mb-2 block text-sm font-medium text-[#26383A]"
-              >
-                Age
-              </label>
-              <input
-                id="age"
-                type="number"
-                min="13"
-                max="120"
-                required
-                value={age}
-                onChange={(event) => setAge(event.target.value)}
-                placeholder="Enter your age"
-                className="w-full rounded-lg border border-[#d5dedb] bg-white px-4 py-3 outline-none focus:border-[#237D78] focus:ring-2 focus:ring-[#237D78]/15"
-              />
-              <p className="mt-2 text-xs text-[#64748b]">
-                Your learning category will be assigned automatically.
-              </p>
-            </div>
-
-            <div>
-              <label
-                htmlFor="password"
-                className="mb-2 block text-sm font-medium text-[#26383A]"
-              >
-                Password
-              </label>
-              <input
-                id="password"
-                type="password"
-                required
-                minLength={8}
-                autoComplete="new-password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                placeholder="At least 8 characters"
-                className="w-full rounded-lg border border-[#d5dedb] bg-white px-4 py-3 outline-none focus:border-[#237D78] focus:ring-2 focus:ring-[#237D78]/15"
-              />
-            </div>
-
-            {error && (
-              <p
-                role="alert"
-                className="rounded-lg bg-red-50 p-3 text-sm text-red-700"
-              >
-                {error}
-              </p>
-            )}
-
-            {message && (
-              <p
-                role="status"
-                className="rounded-lg bg-green-50 p-3 text-sm text-green-800"
-              >
-                {message}
-              </p>
-            )}
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full rounded-lg bg-[#123F46] px-4 py-3 font-medium text-white transition hover:bg-[#237D78] disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {loading ? "Creating account..." : "Create account"}
+        <div className="aegis-form-field">
+          <label htmlFor="register-password">Password</label>
+          <div className="aegis-form-input">
+            <LockIcon />
+            <input
+              id="register-password"
+              type={showPassword ? "text" : "password"}
+              required
+              minLength={8}
+              autoComplete="new-password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              placeholder="At least 8 characters"
+            />
+            <button type="button" className="aegis-password-toggle" onClick={() => setShowPassword((value) => !value)}>
+              {showPassword ? "Hide" : "Show"}
             </button>
-          </form>
-
-          <p className="mt-6 text-center text-sm text-[#64748b]">
-            Already registered?{" "}
-            <Link
-              to="/login"
-              className="font-semibold text-[#237D78] hover:underline"
-            >
-              Sign in
-            </Link>
-          </p>
+          </div>
         </div>
-      </section>
-    </main>
+
+        <div className="aegis-form-field">
+          <label htmlFor="register-confirm">Confirm password</label>
+          <div className="aegis-form-input">
+            <LockIcon />
+            <input
+              id="register-confirm"
+              type={showPassword ? "text" : "password"}
+              required
+              minLength={8}
+              autoComplete="new-password"
+              value={confirmPassword}
+              onChange={(event) => setConfirmPassword(event.target.value)}
+              placeholder="Enter password again"
+            />
+          </div>
+        </div>
+
+        <p className="aegis-form-notice" style={{ margin: 0, color: "#71849c" }}>
+          Your learning category will be assigned automatically based on your age.
+        </p>
+
+        {error && <p role="alert" className="aegis-form-notice aegis-form-error">{error}</p>}
+        {message && <p role="status" className="aegis-form-notice aegis-form-success">{message}</p>}
+
+        <button type="submit" disabled={loading} className="aegis-primary-action">
+          {loading ? "Creating account..." : "Create Account"}
+          {!loading && <span aria-hidden="true">→</span>}
+        </button>
+      </form>
+
+      <p className="aegis-form-switch">
+        Already have an account? <Link to="/login">Sign in</Link>
+      </p>
+    </AuthLayout>
   );
 }

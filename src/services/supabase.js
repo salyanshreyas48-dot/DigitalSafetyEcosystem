@@ -8,3 +8,24 @@ if (!supabaseUrl || !supabaseAnonKey) {
 }
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+// Track genuine password-recovery sessions separately from normal sign-in sessions.
+let passwordRecoveryDetected = false;
+
+supabase.auth.onAuthStateChange((event, session) => {
+  console.info("[Aegis Auth Event]", event, {
+    hasSession: Boolean(session),
+  });
+
+  if (event === "PASSWORD_RECOVERY") {
+    passwordRecoveryDetected = true;
+  }
+
+  if (event === "SIGNED_OUT") {
+    passwordRecoveryDetected = false;
+  }
+});
+
+export function isPasswordRecoverySession() {
+  return passwordRecoveryDetected;
+}

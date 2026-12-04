@@ -1,3 +1,5 @@
+import { images } from "../assets/images";
+import PhotoSectionBanner from "../components/PhotoSectionBanner";
 import { useCallback, useEffect, useState } from "react";
 import {
   getMyProgressSummary,
@@ -103,6 +105,13 @@ export default function ProgressPage() {
           discover what you can work on next.
         </p>
       </header>
+
+      <PhotoSectionBanner
+        image={images.studentLearning}
+        eyebrow="YOUR JOURNEY, IN FOCUS"
+        title="Small steps build stronger digital habits."
+        description="Track your learning activity, understand your progress and identify the next skills to strengthen."
+      />
 
       <section>
         <div>

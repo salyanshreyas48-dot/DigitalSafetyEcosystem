@@ -11,7 +11,8 @@ from fastapi.responses import JSONResponse
 from app.api.routes import router
 from app.config import Settings, get_settings
 from app.services.ml_service import SMSClassifierService
-from app.services.chat_service import GeminiChatService
+from app.services.chat_service import OpenRouterChatService
+from app.services.supabase_service import SupabaseService
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -23,9 +24,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         service = SMSClassifierService(resolved_settings.model_path)
         service.load()
         app.state.classifier_service = service
-        app.state.chat_service = GeminiChatService(
-            resolved_settings.gemini_api_key,
-            resolved_settings.gemini_model,
+        app.state.supabase_service = SupabaseService(
+            resolved_settings.supabase_url,
+            resolved_settings.supabase_anon_key,
+        )
+        app.state.chat_service = OpenRouterChatService(
+            resolved_settings.openrouter_api_key,
+            resolved_settings.openrouter_model,
         )
         yield
 
@@ -40,7 +45,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_origins=list(resolved_settings.cors_origins),
         allow_credentials=False,
         allow_methods=["GET", "POST", "OPTIONS"],
-        allow_headers=["Content-Type"],
+        allow_headers=["Content-Type", "Authorization"],
     )
 
     @app.middleware("http")

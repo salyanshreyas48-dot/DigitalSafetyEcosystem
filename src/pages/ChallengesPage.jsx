@@ -1,3 +1,4 @@
+import { images } from "../assets/images";
 import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -148,7 +149,12 @@ export default function ChallengesPage() {
         </p>
       </header>
 
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-[#123F46] p-6 text-white sm:p-8">
+      <section
+        className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-cover bg-center p-6 text-white sm:p-8"
+        style={{
+          backgroundImage: `linear-gradient(90deg, rgba(18,63,70,0.96), rgba(18,63,70,0.72)), url(${images.cybersecurityLock})`,
+        }}
+      >
         <div>
           <p className="text-sm font-medium text-white/65">
             TODAY'S CHALLENGE

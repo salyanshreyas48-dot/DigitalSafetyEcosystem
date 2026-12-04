@@ -22,3 +22,10 @@ __pycache__/
 # Local environment backups
 .env.save
 .agents/
+
+# Local recovery backups and temporary output
+backups/
+*.backup
+*.before-*
+*.pre-*
+output.txt

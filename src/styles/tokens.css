@@ -1,39 +1,44 @@
 :root {
-  /* Surface & Background */
-  --color-bg: #f8fafc;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f1f5f9;
-
-  /* Text */
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #475569;
-  --color-text-muted: #64748b;
-
-  /* Borders */
-  --color-border: #e2e8f0;
-  --color-border-strong: #cbd5e1;
-
-  /* Brand */
-  --color-brand: #0f4c5c;
-  --color-brand-hover: #0b3b48;
-  --color-brand-soft: #e6f0f3;
+  /* DigitalSafety brand */
+  --color-brand: #123f46;
+  --color-brand-hover: #0d343a;
+  --color-brand-soft: #e8f0ef;
   --color-brand-contrast: #ffffff;
 
-  /* Focus & Links */
-  --color-focus: #0284c7;
-
-  /* Semantic */
-  --color-success: #15803d;
-  --color-warning: #b45309;
-  --color-danger: #b91c1c;
+  /* Backgrounds */
+  --color-bg: #f6f7f4;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f0f3f0;
 
   /* Typography */
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    'Helvetica Neue', Arial, sans-serif;
+  --color-text-primary: #172e30;
+  --color-text-secondary: #526568;
+  --color-text-muted: #78898a;
 
-  /* Layout & Radii */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --container-max: 72rem;
+  /* Borders */
+  --color-border: #e1e8e5;
+  --color-border-strong: #c8d5d0;
+
+  /* Accent */
+  --color-accent: #ddaa58;
+  --color-focus: #237d78;
+
+  /* Semantic */
+  --color-success: #237d58;
+  --color-warning: #a76a20;
+  --color-danger: #b84747;
+
+  /* Typography */
+  --font-sans:
+    "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Layout */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --container-max: 76rem;
+
+  /* Shadows */
+  --shadow-card: 0 24px 70px rgba(18, 63, 70, 0.08);
 }

@@ -1,0 +1,977 @@
+:root {
+  --aegis-blue: #0754ad;
+  --aegis-blue-dark: #063c83;
+  --aegis-navy: #09275a;
+  --aegis-text: #102c5c;
+  --aegis-muted: #657b9d;
+  --aegis-border: #dce7f5;
+}
+
+.aegis-auth,
+.aegis-auth * {
+  box-sizing: border-box;
+}
+
+.aegis-auth {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: hidden;
+  color: var(--aegis-text);
+  background: #dcecff;
+  font-family: inherit;
+}
+
+.aegis-auth-landscape {
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: scale(1.015);
+}
+
+.aegis-auth-light {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(ellipse at 9% 31%, rgba(255,239,204,.53), transparent 30%),
+    radial-gradient(ellipse at 16% 8%, rgba(255,255,255,.24), transparent 38%);
+  animation: aegis-sun-pulse 12s ease-in-out infinite alternate;
+}
+
+.aegis-auth-cloud-layer {
+  position: absolute;
+  pointer-events: none;
+  inset: 25% -15% 0;
+  background-repeat: repeat-x;
+  opacity: .17;
+  filter: blur(13px);
+}
+
+.aegis-cloud-back {
+  background-image:
+    radial-gradient(ellipse at 15% 45%, rgba(255,255,255,.8) 0 8%, transparent 27%),
+    radial-gradient(ellipse at 54% 62%, rgba(255,255,255,.65) 0 10%, transparent 30%),
+    radial-gradient(ellipse at 87% 38%, rgba(255,255,255,.7) 0 8%, transparent 27%);
+  background-size: 1100px 320px;
+  animation: aegis-cloud-drift 95s linear infinite;
+}
+
+.aegis-cloud-front {
+  inset: 42% -20% 0;
+  opacity: .12;
+  filter: blur(22px);
+  background-image:
+    radial-gradient(ellipse at 20% 50%, white 0 9%, transparent 29%),
+    radial-gradient(ellipse at 70% 50%, white 0 11%, transparent 31%);
+  background-size: 900px 300px;
+  animation: aegis-cloud-drift 145s linear infinite reverse;
+}
+
+.aegis-auth-image-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(13,47,94,.08), transparent 50%, rgba(18,49,91,.06)),
+    linear-gradient(0deg, rgba(5,32,72,.37), transparent 24%, rgba(255,255,255,.10) 75%);
+}
+
+.aegis-auth-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1440px, calc(100% - 80px));
+  height: 88px;
+  margin: 0 auto;
+}
+
+.aegis-auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #07356f;
+  text-decoration: none;
+  font-size: 23px;
+  font-weight: 850;
+  letter-spacing: -1.1px;
+}
+
+.aegis-auth-brand-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  color: #0758ad;
+}
+
+.aegis-auth-brand-icon svg,
+.aegis-auth-caption-mark svg,
+.aegis-mobile-caption-mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.aegis-auth-header-note {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #153d70;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.aegis-auth-header-note i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #38618c;
+}
+
+.aegis-mobile-menu {
+  display: none;
+}
+
+.aegis-auth-content {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(400px, 490px);
+  align-items: center;
+  gap: clamp(38px, 7vw, 112px);
+  width: min(1340px, calc(100% - 100px));
+  min-height: calc(100svh - 112px);
+  margin: 0 auto;
+  padding: 20px 0 70px;
+}
+
+.aegis-auth-story {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+  min-width: 0;
+  padding: 0 0 48px;
+}
+
+.aegis-auth-story-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  margin-top: -30px;
+}
+
+.aegis-auth-eyebrow {
+  margin: 0 0 22px;
+  color: #145c9e;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .23em;
+}
+
+.aegis-auth-story h1 {
+  max-width: 560px;
+  margin: 0;
+  color: #09285c;
+  font-size: clamp(38px, 4.2vw, 59px);
+  font-weight: 850;
+  line-height: 1.08;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.aegis-auth-description {
+  max-width: 420px;
+  margin: 20px 0 0;
+  color: #173c6d;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.aegis-auth-highlights {
+  display: grid;
+  gap: 15px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aegis-auth-highlights li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #123766;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.aegis-auth-highlight-icon {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 50%;
+  background: rgba(255,255,255,.7);
+  color: #0754ad;
+  box-shadow: 0 3px 12px rgba(25,75,130,.12);
+}
+
+.aegis-auth-landscape-caption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: white;
+  font-size: 10px;
+  font-weight: 650;
+  text-shadow: 0 1px 6px rgba(0,0,0,.45);
+}
+
+.aegis-auth-caption-mark {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  color: white;
+}
+
+.aegis-auth-form-area {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.aegis-auth-form-card {
+  width: 100%;
+  padding: 39px 40px 34px;
+  border: 1px solid rgba(255,255,255,.82);
+  border-radius: 25px;
+  background: rgba(255,255,255,.91);
+  box-shadow: 0 22px 65px rgba(20,54,98,.17);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.aegis-form-heading {
+  margin-bottom: 25px;
+}
+
+.aegis-form-kicker {
+  display: block;
+  margin-bottom: 12px;
+  color: #3476b5;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .2em;
+}
+
+.aegis-form-heading h2 {
+  margin: 0;
+  color: #09295e;
+  font-size: 30px;
+  font-weight: 850;
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
+
+.aegis-form-heading p {
+  margin: 9px 0 0;
+  color: #7386a3;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.aegis-google-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--aegis-border);
+  border-radius: 12px;
+  background: rgba(255,255,255,.94);
+  color: #183763;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(26,62,108,.06);
+  transition: .2s ease;
+}
+
+.aegis-google-action:hover:not(:disabled) {
+  border-color: #9bbce0;
+  background: white;
+  transform: translateY(-1px);
+}
+
+.aegis-google-action:disabled {
+  cursor: wait;
+  opacity: .6;
+}
+
+.aegis-form-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.aegis-form-divider span {
+  flex: 1;
+  height: 1px;
+  background: #e2eaf4;
+}
+
+.aegis-form-divider p {
+  margin: 0;
+  color: #a0afc2;
+  font-size: 8px;
+  font-weight: 850;
+  letter-spacing: .17em;
+  white-space: nowrap;
+}
+
+.aegis-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.aegis-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.aegis-form-field label {
+  color: #345477;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.aegis-form-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.aegis-form-label-row a,
+.aegis-form-switch a {
+  color: #0758b7;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.aegis-form-label-row a {
+  font-size: 10px;
+}
+
+.aegis-form-label-row a:hover,
+.aegis-form-switch a:hover {
+  text-decoration: underline;
+}
+
+.aegis-form-input {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 48px;
+  padding: 0 13px;
+  border: 1px solid #dce7f4;
+  border-radius: 12px;
+  background: rgba(255,255,255,.9);
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.aegis-form-input:focus-within {
+  border-color: #6aa1d9;
+  box-shadow: 0 0 0 3px rgba(40,112,187,.1);
+}
+
+.aegis-form-input > svg {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  color: #365a86;
+}
+
+.aegis-form-input input {
+  width: 100%;
+  min-width: 0;
+  height: 45px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #17365f;
+  font: inherit;
+  font-size: 12px;
+}
+
+.aegis-form-input input::placeholder {
+  color: #a1b0c4;
+}
+
+.aegis-password-toggle {
+  flex: 0 0 auto;
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  color: #52769b;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.aegis-primary-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 49px;
+  margin-top: 3px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(105deg, #06499f, #0870ca);
+  color: white;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 850;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(24,100,181,.2);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.aegis-primary-action:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(24,100,181,.27);
+}
+
+.aegis-primary-action:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.aegis-primary-action span {
+  font-size: 17px;
+}
+
+.aegis-form-switch {
+  margin: 22px 0 0;
+  color: #71849c;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.aegis-form-notice {
+  margin: 0 0 15px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.aegis-form-success {
+  border: 1px solid #cce9d8;
+  background: #effaf3;
+  color: #246b43;
+}
+
+.aegis-form-error {
+  border: 1px solid #f1d0ce;
+  background: #fff3f2;
+  color: #a33b36;
+}
+
+.aegis-form-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #526b8a;
+  font-size: 10px;
+}
+
+.aegis-form-checkbox input {
+  accent-color: #0758ad;
+}
+
+.aegis-auth-mobile-caption {
+  display: none;
+}
+
+/* Security artwork for the reset screens */
+.aegis-security-art {
+  position: absolute;
+  right: 2%;
+  bottom: 22%;
+  display: grid;
+  place-items: center;
+  width: 190px;
+  height: 190px;
+  pointer-events: none;
+}
+
+.aegis-security-glass {
+  display: grid;
+  place-items: center;
+  width: 130px;
+  height: 130px;
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.8), rgba(160,210,255,.25) 55%, rgba(255,255,255,.12));
+  box-shadow: 0 12px 40px rgba(27,92,156,.2), inset 0 0 20px rgba(255,255,255,.6);
+  backdrop-filter: blur(8px);
+}
+
+.aegis-security-shield {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 90px;
+  filter: drop-shadow(0 7px 10px rgba(0,61,131,.25));
+}
+
+.aegis-security-shield svg {
+  width: 100%;
+  height: 100%;
+}
+
+.aegis-security-orbit {
+  position: absolute;
+  width: 185px;
+  height: 65px;
+  border: 2px solid rgba(255,255,255,.7);
+  border-radius: 50%;
+  transform: rotate(-24deg);
+}
+
+.aegis-orbit-two {
+  width: 150px;
+  height: 110px;
+  border-color: rgba(115,190,255,.45);
+  transform: rotate(45deg);
+}
+
+@keyframes aegis-sun-pulse {
+  from { opacity: .65; transform: translate3d(-1%,0,0) scale(1); }
+  to { opacity: 1; transform: translate3d(1%,1%,0) scale(1.04); }
+}
+
+@keyframes aegis-cloud-drift {
+  from { background-position: 0 0; }
+  to { background-position: -1100px 0; }
+}
+
+@media (max-width: 900px) {
+  .aegis-auth-content {
+    grid-template-columns: minmax(0, .9fr) minmax(360px, 440px);
+    gap: 30px;
+    width: calc(100% - 56px);
+  }
+
+  .aegis-auth-form-card {
+    padding: 32px 28px;
+  }
+
+  .aegis-auth-story h1 {
+    font-size: clamp(34px, 5vw, 48px);
+  }
+
+  .aegis-security-art {
+    right: 0;
+    bottom: 8%;
+    transform: scale(.8);
+  }
+}
+
+@media (max-width: 680px) {
+  .aegis-auth {
+    min-height: 100svh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .aegis-auth-landscape {
+    position: fixed;
+    background-position: 42% center;
+  }
+
+  .aegis-auth-image-shade {
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.12), rgba(224,240,255,.15) 45%, rgba(255,255,255,.32)),
+      linear-gradient(0deg, rgba(5,32,72,.13), transparent 30%);
+  }
+
+  .aegis-auth-header {
+    width: calc(100% - 38px);
+    height: 76px;
+  }
+
+  .aegis-auth-brand {
+    font-size: 21px;
+  }
+
+  .aegis-auth-brand-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .aegis-auth-header-note {
+    display: none;
+  }
+
+  .aegis-mobile-menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 35px;
+    height: 35px;
+    padding: 8px;
+    border: 0;
+    background: transparent;
+  }
+
+  .aegis-mobile-menu span {
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: #092e67;
+  }
+
+  .aegis-auth-content {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    min-height: calc(100svh - 76px);
+    padding: 0 18px 18px;
+  }
+
+  .aegis-auth-story {
+    display: block;
+    min-height: 120px;
+    padding: 0;
+  }
+
+  .aegis-auth-story-copy {
+    margin: 0;
+    padding: 0 4px 15px;
+  }
+
+  .aegis-auth-eyebrow {
+    display: none;
+  }
+
+  .aegis-auth-story h1 {
+    max-width: 310px;
+    font-size: 25px;
+    line-height: 1.12;
+    letter-spacing: -.04em;
+  }
+
+  .aegis-auth-description {
+    max-width: 270px;
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .aegis-auth-highlights {
+    display: none;
+  }
+
+  .aegis-auth-landscape-caption {
+    display: none;
+  }
+
+  .aegis-auth-form-area {
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .aegis-auth-form-card {
+    width: 100%;
+    padding: 25px 20px 22px;
+    border-radius: 21px;
+    background: rgba(255,255,255,.92);
+    box-shadow: 0 15px 45px rgba(25,63,111,.14);
+  }
+
+  .aegis-form-heading {
+    margin-bottom: 19px;
+    text-align: center;
+  }
+
+  .aegis-form-kicker {
+    margin-bottom: 8px;
+    font-size: 8px;
+  }
+
+  .aegis-form-heading h2 {
+    font-size: 24px;
+  }
+
+  .aegis-form-heading p {
+    margin-top: 6px;
+    font-size: 11px;
+  }
+
+  .aegis-form {
+    gap: 13px;
+  }
+
+  .aegis-form-input {
+    min-height: 45px;
+  }
+
+  .aegis-form-input input {
+    height: 43px;
+  }
+
+  .aegis-primary-action {
+    min-height: 46px;
+  }
+
+  .aegis-form-divider {
+    margin: 16px 0;
+  }
+
+  .aegis-form-switch {
+    margin-top: 17px;
+    font-size: 10px;
+  }
+
+  .aegis-auth-mobile-caption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin: 20px 0 0;
+    color: #0a3975;
+    font-size: 10px;
+    font-weight: 700;
+    text-shadow: 0 1px 5px rgba(255,255,255,.8);
+  }
+
+  .aegis-mobile-caption-mark {
+    display: inline-flex;
+    width: 19px;
+    height: 19px;
+    color: #0758ad;
+  }
+
+  .aegis-security-art {
+    top: 5px;
+    right: 2px;
+    bottom: auto;
+    width: 105px;
+    height: 105px;
+    transform: scale(.7);
+    transform-origin: top right;
+  }
+
+  .aegis-reset-story .aegis-auth-story-copy {
+    max-width: 65%;
+  }
+
+  .aegis-auth-register .aegis-auth-story {
+    min-height: 92px;
+  }
+}
+
+@media (max-width: 390px) {
+  .aegis-auth-content {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .aegis-auth-form-card {
+    padding: 22px 16px 19px;
+  }
+
+  .aegis-auth-story h1 {
+    font-size: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aegis-auth *,
+  .aegis-auth *::before,
+  .aegis-auth *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+.aegis-auth-loading {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #dcecff, #f8fbff);
+}
+
+.aegis-auth-loading-panel {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 20px 25px;
+  border: 1px solid white;
+  border-radius: 15px;
+  background: rgba(255,255,255,.8);
+  color: #173d70;
+  font-size: 13px;
+  box-shadow: 0 12px 40px rgba(20,54,98,.1);
+}
+
+.aegis-loading-spinner {
+  width: 19px;
+  height: 19px;
+  border: 2px solid #d5e6f7;
+  border-top-color: #0754ad;
+  border-radius: 50%;
+  animation: aegis-spin .8s linear infinite;
+}
+
+@keyframes aegis-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 680px) {
+  .aegis-auth-loading-panel {
+    margin: 20px;
+  }
+}
+
+/* =========================================
+   REGISTER PAGE — VIEWPORT FIT REFINEMENT
+   Scoped exclusively to the registration page
+========================================= */
+
+.aegis-auth-register .aegis-auth-content {
+  padding-bottom: 24px;
+}
+
+.aegis-auth-register .aegis-auth-story {
+  padding-bottom: 24px;
+}
+
+.aegis-auth-register .aegis-auth-form-card {
+  padding: 25px 34px 22px;
+}
+
+.aegis-auth-register .aegis-form-heading {
+  margin-bottom: 15px;
+}
+
+.aegis-auth-register .aegis-form-kicker {
+  margin-bottom: 7px;
+}
+
+.aegis-auth-register .aegis-form-heading h2 {
+  font-size: 27px;
+}
+
+.aegis-auth-register .aegis-form-heading p {
+  margin-top: 5px;
+}
+
+.aegis-auth-register .aegis-form {
+  gap: 11px;
+}
+
+.aegis-auth-register .aegis-form-field {
+  gap: 5px;
+}
+
+.aegis-auth-register .aegis-form-input {
+  min-height: 43px;
+}
+
+.aegis-auth-register .aegis-form-input input {
+  height: 41px;
+}
+
+.aegis-auth-register .aegis-form-switch {
+  margin-top: 13px;
+}
+
+/* Mobile registration refinement */
+@media (max-width: 680px) {
+  .aegis-auth-register .aegis-auth-story {
+    min-height: 88px;
+  }
+
+  .aegis-auth-register .aegis-auth-story-copy {
+    padding-bottom: 9px;
+  }
+
+  .aegis-auth-register .aegis-auth-story h1 {
+    font-size: 23px;
+  }
+
+  .aegis-auth-register .aegis-auth-description {
+    margin-top: 5px;
+    font-size: 11px;
+  }
+
+  .aegis-auth-register .aegis-auth-form-card {
+    padding: 19px 18px 17px;
+  }
+
+  .aegis-auth-register .aegis-form-heading {
+    margin-bottom: 13px;
+  }
+
+  .aegis-auth-register .aegis-form-heading h2 {
+    font-size: 23px;
+  }
+
+  .aegis-auth-register .aegis-form {
+    gap: 9px;
+  }
+
+  .aegis-auth-register .aegis-form-field {
+    gap: 4px;
+  }
+
+  .aegis-auth-register .aegis-form-input {
+    min-height: 40px;
+  }
+
+  .aegis-auth-register .aegis-form-input input {
+    height: 38px;
+  }
+
+  .aegis-auth-register .aegis-form-switch {
+    margin-top: 11px;
+  }
+
+  .aegis-auth-register .aegis-auth-mobile-caption {
+    margin-top: 11px;
+  }
+}
+
+@media (max-width: 390px) {
+  .aegis-auth-register .aegis-auth-form-card {
+    padding: 17px 14px 15px;
+  }
+}

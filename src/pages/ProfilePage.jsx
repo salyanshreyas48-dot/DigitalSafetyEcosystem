@@ -1,3 +1,4 @@
+import { images } from "../assets/images";
 import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { getUserProfile } from "../services/authService";
@@ -100,7 +101,12 @@ export default function ProfilePage() {
       </header>
 
       {/* Profile identity */}
-      <section className="rounded-2xl bg-[#123F46] p-7 text-white sm:p-9">
+      <section
+        className="rounded-2xl bg-cover bg-center p-7 text-white sm:p-9"
+        style={{
+          backgroundImage: `linear-gradient(90deg, rgba(18,63,70,0.97), rgba(18,63,70,0.76)), url(${images.cybersecurityLock})`,
+        }}
+      >
         <div className="flex flex-wrap items-center gap-5">
           <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/15 text-2xl font-semibold">
             {(profile?.username || "L").charAt(0).toUpperCase()}

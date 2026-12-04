@@ -14,6 +14,10 @@ if str(BACKEND_ROOT) not in sys.path:
 
 from app.config import Settings  # noqa: E402
 from app.main import create_app  # noqa: E402
+from app.services.supabase_service import (
+    SupabaseAuthenticationError,
+    SupabaseProfileError,
+)
 
 
 @pytest.fixture()
@@ -131,6 +135,79 @@ def test_cors_allows_local_frontend_origin(client: TestClient):
     )
     assert response.status_code == 200
     assert (
-        response.headers.get("access-control-allow-origin")
-        == "http://localhost:5173"
+        response.headers.get("access-control-allow-origin") == "http://localhost:5173"
     )
+
+
+def test_chat_rejects_missing_authentication(client: TestClient):
+    response = client.post(
+        "/api/v1/chat",
+        json={"message": "Explain phishing."},
+    )
+
+    assert response.status_code == 401
+
+
+def test_chat_rejects_invalid_token(client: TestClient):
+    class InvalidSupabaseService:
+        def get_authenticated_profile(self, access_token):
+            raise SupabaseAuthenticationError("Invalid token")
+
+    client.app.state.supabase_service = InvalidSupabaseService()
+
+    response = client.post(
+        "/api/v1/chat",
+        headers={"Authorization": "Bearer invalid-token"},
+        json={"message": "Explain phishing."},
+    )
+
+    assert response.status_code == 401
+
+
+def test_chat_handles_missing_profile(client: TestClient):
+    class MissingProfileService:
+        def get_authenticated_profile(self, access_token):
+            raise SupabaseProfileError("Profile unavailable")
+
+    client.app.state.supabase_service = MissingProfileService()
+
+    response = client.post(
+        "/api/v1/chat",
+        headers={"Authorization": "Bearer test-token"},
+        json={"message": "Explain phishing."},
+    )
+
+    assert response.status_code == 503
+
+
+def test_chat_uses_verified_profile_for_personalization(
+    client: TestClient,
+):
+    expected_profile = {
+        "user_id": "test-user-id",
+        "category": "Student",
+    }
+
+    class MockSupabaseService:
+        def get_authenticated_profile(self, access_token):
+            assert access_token == "test-token"
+            return expected_profile
+
+    class MockChatService:
+        def reply(self, message, history, profile):
+            assert message == "Explain phishing."
+            assert history == []
+            assert profile == expected_profile
+            return "Phishing is a deceptive attempt to steal information."
+
+    client.app.state.supabase_service = MockSupabaseService()
+    client.app.state.chat_service = MockChatService()
+
+    response = client.post(
+        "/api/v1/chat",
+        headers={"Authorization": "Bearer test-token"},
+        json={"message": "Explain phishing."},
+    )
+
+    assert response.status_code == 200
+    assert "Phishing" in response.json()["reply"]
